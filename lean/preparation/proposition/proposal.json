@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "72m^2",
+      "id": "size",
+      "lean_fragment": "(1 + ε) * 72 * (m : ℝ)^2 * 2^d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "o(1)",
+      "id": "eventual",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ D : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_m",
+      "id": "cube",
+      "lean_fragment": "subs600 d m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-742e64e3993a374c8075260396a2f0f0e82b3089",
+  "reading": {
+    "en": {
+      "contribution": "The upper bound grows linearly in the host vertex count for each fixed forbidden dimension.",
+      "credit": "Morrison, Noel and Scott prove this in Theorem 1.4.",
+      "motivation": "An explicit construction controls the size of the final extension to saturation.",
+      "statement": "For fixed $m\\ge2$ and every $\\varepsilon>0$, all sufficiently large $d$ admit a saturated graph with at most $(1+\\varepsilon)72m^2 2^d$ edges.",
+      "title": "Quadratic dependence on the forbidden dimension in an upper bound"
+    },
+    "zh": {
+      "contribution": "禁用维数固定时，上界随宿主顶点数线性增长。",
+      "credit": "Morrison、Noel 和 Scott 在定理 1.4 中证明这一上界。",
+      "motivation": "通过具体构造控制扩充至饱和时的总边数。",
+      "statement": "固定 $m\\ge2$，对每个 $\\varepsilon>0$，所有充分大的 $d$ 都有边数至多为 $(1+\\varepsilon)72m^2 2^d$ 的饱和图。",
+      "title": "子立方体饱和数对禁用维数的二次上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-061647-BB7B-SubcubeSaturationUpperBoundOfMorrisonNoelScott",
+  "review_scope": {
+    "boundary_cases": "At equal dimensions deleting one edge suffices and two missing edges cannot work. Eventual bounds may start beyond that dimension.",
+    "correspondence": {
+      "conclusion": "For fixed $m\\ge2$ and every $\\varepsilon>0$, all sufficiently large $d$ admit a saturated graph with at most $(1+\\varepsilon)72m^2 2^d$ edges.",
+      "correspondence": "An explicit construction controls the size of the final extension to saturation. Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "definitions": "Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "hypotheses": "For a finite simple graph with edge set $E$, a spanning edge set $F$ is saturated for a family $\\mathcal C$ of forbidden edge sets if it contains none of them but adding any one missing host edge creates one. Write $\\operatorname{sat}$ for the fewest edges in such an $F$. The cube $Q_d$ has binary words of length $d$ as vertices and edges between words differing in exactly one coordinate. Take all edge sets of copies of $Q_m$ in $Q_d$ as $\\mathcal C$. A copy is an injective map of vertices that preserves edges.",
+      "reviewer": "site-review-TZMNWt0UdUDiDpyTMNPsRelGqlvBuIM7YhHvHlclQeo",
+      "scope": "The threshold may depend on the fixed smaller dimension and positive error. The graph may depend on the host dimension.",
+      "source_statement": "For fixed $m\\ge2$ and every $\\varepsilon>0$, all sufficiently large $d$ admit a saturated graph with at most $(1+\\varepsilon)72m^2 2^d$ edges."
+    },
+    "dependencies": "Finite sets, cardinality and elementary arithmetic.",
+    "domains": "Finite binary cubes and all injective copies of the smaller cube. The smaller dimension is at least two.",
+    "nonvacuity": "Begin with no edges and greedily add a host edge whenever this creates no forbidden copy. Finiteness gives a saturated spanning subgraph.",
+    "preparer": "site-publication-742e64e3993a374c8075260396a2f0f0e82b3089",
+    "reviewer": "site-review-TZMNWt0UdUDiDpyTMNPsRelGqlvBuIM7YhHvHlclQeo",
+    "source_sha256": "7ed51c80e5b3c3ebf3db2ecaaf08cf3037adde07a6470ecd7355496096983958",
+    "target_digest": "a96bbff45befd8361667e529e3fc46f3e39ef7fc0805c6be8e2c26af2226a9c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Morrison",
+      "Jonathan A. Noel",
+      "Alex Scott"
+    ],
+    "locator": "Open Problem Garden, node 60002, Discussion, published upper bound",
+    "path": "README.md",
+    "prior_credit": "Morrison, Noel and Scott prove this in Theorem 1.4.",
+    "revision": "742e64e3993a374c8075260396a2f0f0e82b3089",
+    "sha256": "7ed51c80e5b3c3ebf3db2ecaaf08cf3037adde07a6470ecd7355496096983958"
+  },
+  "source_digest": "7ed51c80e5b3c3ebf3db2ecaaf08cf3037adde07a6470ecd7355496096983958",
+  "sources": {
+    "README.md": {
+      "sha256": "7ed51c80e5b3c3ebf3db2ecaaf08cf3037adde07a6470ecd7355496096983958"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\nabbrev V600 (d : ℕ) := Fin d → Bool\nabbrev G600 (d : ℕ) := Finset (Finset (V600 d))\n\ndef cube600 (d : ℕ) : G600 d :=\n  Finset.univ.biUnion fun u : V600 d =>\n    (Finset.univ.filter fun v : V600 d =>\n      (Finset.univ.filter fun i => u i ≠ v i).card = 1).image fun v => {u,v}\n\ndef sat600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (F : Finset α) : Prop :=\n  F ⊆ E ∧ (∀ c ∈ C, ¬ c ⊆ F) ∧\n    ∀ e ∈ E, e ∉ F → ∃ c ∈ C, c ⊆ insert e F\n\ndef exact600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (r : ℕ) : Prop :=\n  (∃ F, sat600 E C F ∧ F.card = r) ∧ ∀ F, sat600 E C F → r ≤ F.card\n\ndef copy600 {m d : ℕ} (f : V600 m → V600 d) : G600 d :=\n  (cube600 m).image fun e => e.image f\n\ndef subs600 (d m : ℕ) : Finset (G600 d) :=\n  (Finset.univ.filter fun f : V600 m → V600 d =>\n    (∀ i j, f i = f j → i = j) ∧ copy600 f ⊆ cube600 d).image copy600\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∀ ε : ℝ, 0 < ε → ∃ D : ℕ, ∀ d : ℕ, D ≤ d →\n    ∃ F, sat600 (cube600 d) (subs600 d m) F ∧\n      (F.card : ℝ) ≤ (1 + ε) * 72 * (m : ℝ)^2 * 2^d",
+    "state": "preparing",
+    "target_digest": "a96bbff45befd8361667e529e3fc46f3e39ef7fc0805c6be8e2c26af2226a9c2"
+  },
+  "target_id": "proposition"
+}
