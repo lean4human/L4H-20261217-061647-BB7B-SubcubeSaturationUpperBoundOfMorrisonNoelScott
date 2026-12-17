@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "维数二的禁图对应主系数二百八十八，未把平方漏掉。",
+      "clause": "size",
+      "conclusion": "满足上界的一个见证即可推出最小边数的同一上界。",
+      "definitions": "主项为七十二乘禁图维数的平方再乘顶点总数。",
+      "dependencies": "第二节两项断言排除已有禁图并限制扩张时可增加的边。",
+      "hypotheses": "实数误差加一后乘主项，保留原文的相对误差。",
+      "nonvacuity": "从无禁图的初始图贪心扩张，有限极大者就是普通饱和图。",
+      "quantifiers": "每个足够大的宿主内只须找出一个饱和边集。",
+      "scope_and_credit": "主系数出自定理一之四，与备注中的子列系数区分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可随意增大阈值以略去不能容纳禁图的低维情形。",
+      "clause": "eventual",
+      "conclusion": "全部充分大的维数都受控，包含阈值本身。",
+      "definitions": "比较的是随宿主维数增长的尾部，阈值可以依赖误差和禁图维数。",
+      "dependencies": "任意正误差的最终控制展开了原不等式的渐近记法。",
+      "hypotheses": "误差严格为正，不能代入零来要求无误差的逐维估计。",
+      "nonvacuity": "每个自然数阈值之后仍有无限多维数可供检验。",
+      "quantifiers": "任给正的实误差后选一个自然数阈值，再检验所有不小于阈值的维数。",
+      "scope_and_credit": "所引定理对任意充分大的维数成立，特殊子列不足。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两维数相同时，自身恒等映射给出整个宿主图。",
+      "clause": "cube",
+      "conclusion": "任意保边嵌入给出一个禁图，取像去重不改变禁图包含关系。",
+      "definitions": "取每条边在顶点单射下的无序像，再收集所有边像。",
+      "dependencies": "有限集取像逐条处理边，判定子集只要求保边。",
+      "hypotheses": "单射使两个端点始终不同，要求所有像边属于宿主。",
+      "nonvacuity": "维数足够时补零固定其余坐标就给出保边单射。",
+      "quantifiers": "对禁用立方体的每个顶点映到宿主的所有函数筛选。",
+      "scope_and_credit": "与普通子图饱和的禁图约定一致，没有诱导性限制。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "641aa32f8047bd0816ea21a42661f8ea222525c0b5e3bbd2de8a1a452bd87dc0",
+  "repository": "lean4human/L4H-20261217-061647-BB7B-SubcubeSaturationUpperBoundOfMorrisonNoelScott",
+  "reviewer_operation": "site-review-TZMNWt0UdUDiDpyTMNPsRelGqlvBuIM7YhHvHlclQeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对第二版定理一之四与第二节构造。控制一个普通饱和生成图的边数给出最小值上界。每个固定禁图维数独立选择阈值，误差乘入整个二次主系数。",
+  "source_digest": "7ed51c80e5b3c3ebf3db2ecaaf08cf3037adde07a6470ecd7355496096983958",
+  "target_id": "proposition"
+}
